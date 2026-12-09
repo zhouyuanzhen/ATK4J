@@ -1,5 +1,7 @@
 # ATK4J
 
+[![Publish release to PyPI](https://github.com/zhouyuanzhen/ATK4J/actions/workflows/publish.yml/badge.svg)](https://github.com/zhouyuanzhen/ATK4J/actions/workflows/publish.yml) ![PyPI Version](https://img.shields.io/pypi/v/atk4j?style=plastic&label=ATK4J&color=lightblue)
+
 AI Development ToolKit for Joe
 
 ## Installation
