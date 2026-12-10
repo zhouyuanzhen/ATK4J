@@ -1,19 +1,17 @@
 [build-system]
-requires = ["uv_build>=0.13,<0.14"]
-build-backend = "uv_build"
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
 
 [project]
 name = "atk4j"
-version = "0.1.5"
+dynamic = ["version"]
 description = "ATK4J: AI Development ToolKit for Joe."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
-authors = [
-  { name = "Yuanzhen Zhou", email = "szrednick@gmail.com" },
-]
-keywords = ["atk4j", "Agentic AI", "Toolbox", "", "toolkit"]
+authors = [{ name = "Yuanzhen Zhou", email = "szrednick@gmail.com" },]
+keywords = ["atk4j", "Agentic AI", "toolkit"]
 classifiers = [
   "Development Status :: 3 - Alpha",
   "Intended Audience :: Developers",
@@ -26,22 +24,43 @@ classifiers = [
   "Programming Language :: Python :: 3.14",
   "Typing :: Typed",
 ]
-dependencies = []
+
+dependencies = [
+    "build>=1.6.1",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "ruff>=0.11",
+]
+ai = [
+  "hf>=2.6.0",
+  "modelscope>=1.40.3",
+]
+mac = [
+  "mlx-lm>=0.20",
+  "mlx-vlm>=0.1",
+]
+
+[[tool.uv.index]]
+url = "https://mirrors.cloud.tencent.com/pypi/simple/"
+default = true
 
 [project.urls]
 Homepage = "https://github.com/zhouyuanzhen/ATK4J"
 Repository = "https://github.com/zhouyuanzhen/ATK4J"
 Issues = "https://github.com/zhouyuanzhen/ATK4J/issues"
 
-[dependency-groups]
-dev = [
-  "pytest>=8.0",
-  "ruff>=0.11",
-]
-
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.dynamic]
+version = { attr = "atk4j.__version__" }
 
 [tool.ruff]
 line-length = 88
